@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Océano Profundo | Protección de Ballenas</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<!-- ... otros links ... -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="styles.css">
+</head>
+    <!-- Font Awesome para iconos -->
+    <script src="https://kit.fontawesome.com/eb49669d7a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Océano Profundo</h1>
+            <p class="subtitle">Guardianes de los gigantes azules y la vida marina</p>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-text">
+            Bienvenido a Océano Profundo • Protejamos juntos nuestro hogar azul • Cada ballena cuenta para el equilibrio del planeta • Únete a la conservación hoy.
+        </div>
+    </div>
+
+    <main>
+        <!-- Carrusel de Imágenes -->
+        <section class="carousel-container">
+            <div class="carousel-slide">
+                <img src="img/imagen1.jpg" alt="Ballena 1" class="active">
+                <img src="img/imagen2.jpg" alt="Ballena 2">
+                <img src="img/imagen3.jpg" alt="Ballena 3">
+                <img src="img/imagen4.jpg" alt="Ballena 4">
+                <img src="img/imagen5.jpg" alt="Ballena 5">
+                <img src="img/imagen6.jpg" alt="Ballena 6">
+            </div>
+            <div class="carousel-dots"></div>
+        </section>
+
+        <!-- Tipos de Ballenas -->
+        <section id="especies" class="section">
+            <h2 class="section-title">Especies Majestuosas</h2>
+            <div class="grid-container">
+                <div class="card"><h3>Ballena Azul</h3><p>El animal más grande que ha existido en la Tierra.</p></div>
+                <div class="card"><h3>Ballena Jorobada</h3><p>Conocida por sus acrobacias y cantos complejos.</p></div>
+                <div class="card"><h3>Ballena Gris</h3><p>Famosa por sus largas rutas de migración anual.</p></div>
+                <div class="card"><h3>Orca</h3><p>El depredador alfa, inteligente y socialmente complejo.</p></div>
+                <div class="card"><h3>Ballena Franca</h3><p>Reconocible por las callosidades en su cabeza.</p></div>
+                <div class="card"><h3>Cachalote</h3><p>El maestro del buceo profundo en busca de calamares.</p></div>
+            </div>
+        </section>
+
+        <!-- Amenazas -->
+        <section id="amenazas" class="section bg-dark">
+            <h2 class="section-title">Amenazas Actuales</h2>
+            <div class="grid-container">
+                <div class="card threat-card"><h3>Contaminación</h3><p>Plásticos y químicos que intoxican su hábitat.</p></div>
+                <div class="card threat-card"><h3>Caza Ilegal</h3><p>Prácticas que aún persisten en algunas regiones.</p></div>
+                <div class="card threat-card"><h3>Cambio Climático</h3><p>Afecta la disponibilidad de alimento y rutas.</p></div>
+                <div class="card threat-card"><h3>Tráfico Marítimo</h3><p>Riesgos de colisiones con grandes embarcaciones.</p></div>
+                <div class="card threat-card"><h3>Redes de Pesca</h3><p>El peligro constante de la captura incidental.</p></div>
+                <div class="card threat-card"><h3>Ruido Oceánico</h3><p>Interfiere con su comunicación y ecolocalización.</p></div>
+            </div>
+        </section>
+
+        <!-- Hábitat e Impacto -->
+        <section class="info-split section">
+            <div class="info-box">
+                <h2>Su Hábitat</h2>
+                <p>Las ballenas habitan todos los océanos del mundo, desde las gélidas aguas de los polos hasta los mares tropicales, adaptándose a profundidades extremas.</p>
+            </div>
+            <div class="info-box">
+                <h2>Impacto Ecológico</h2>
+                <p>Son "ingenieras del ecosistema". Sus movimientos y desechos nutren al fitoplancton, el cual absorbe el 40% del CO2 mundial.</p>
+            </div>
+        </section>
+<!-- SECCIÓN DE CONTADORES (Pegar aquí) -->
+<section class="impact-section section">
+    <div class="container">
+        <h2 class="section-title">Nuestro Impacto en el Océano</h2>
+        <div class="counters-grid">
+            <!-- Contador 1 -->
+            <div class="counter-card">
+                <div class="icon">🐢</div>
+                <h3 class="counter" data-target="1540">0</h3>
+                <p>Especies Marinas Protegidas</p>
+            </div>
+            <!-- Contador 2 -->
+            <div class="counter-card">
+                <div class="icon">🌊</div>
+                <h3 class="counter" data-target="85">0</h3>
+                <p>Proyectos de Conservación</p>
+            </div>
+            <!-- Contador 3 -->
+            <div class="counter-card">
+                <div class="icon">🛡️</div>
+                <h3 class="counter" data-target="320">0</h3>
+                <p>Zonas Protegidas (km²)</p>
+            </div>
+        </div>
+    </div>
+</section>
+        <!-- Espacio Interactivo (FAQ) -->
+        <section class="faq section">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">¿Cuánto vive una ballena? <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content"><p>Varía según la especie; algunas como la ballena boreal pueden vivir más de 200 años.</p></div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">¿Cómo podemos ayudar? <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content"><p>Reduciendo el uso de plástico y apoyando organizaciones de conservación marina.</p></div>
+                </div>
+            </div>
+        </section>
+
+    
+<!-- Sección del Mapa -->
+    <section class="map-section section">
+        <div class="container">
+            <h2 class="section-title">Explorador de Biodiversidad Marina</h2>
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <!-- IMPORTANTE: El script de Leaflet va aquí, ANTES de tu script.js -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+<section class="blog-container">
+<h2 class="section-title">BLOG</h2>
+  <article class="card">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web/img/imagen7.jpg" width="400" height="250" alt="animal marino">
+    <h2>Animales extraños del océano</h2>
+    <p>Descubre criaturas increíbles que viven en las profundidades del mar.</p>
+    <button onclick="abrirModal(
+'Animales extraños del océano',
+'Los animales del océano profundo son algunos de los más sorprendentes del planeta. Entre ellos destacan el pez linterna, el calamar gigante y el pez dragón. Estas especies han desarrollado adaptaciones únicas como la bioluminiscencia, que les permite producir luz en la oscuridad total. También poseen mandíbulas grandes y cuerpos flexibles para sobrevivir en condiciones extremas de presión y falta de luz.'
+)">Leer más</button>
+    <p class="extra">Estos animales han desarrollado adaptaciones como la bioluminiscencia para sobrevivir en la oscuridad total.</p>
+  </article>
+
+  <article class="card">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen8.jpg" width="400" height="250" alt="bioluminiscencia">
+    <h2>La bioluminiscencia</h2>
+    <p>Algunos seres marinos pueden producir luz propia.</p>
+    <button onclick="abrirModal(
+'La bioluminiscencia',
+'La bioluminiscencia es un fenómeno natural donde los organismos marinos generan luz mediante reacciones químicas. Esta habilidad les permite atraer presas, comunicarse con otros seres vivos y defenderse de depredadores. Es muy común en las profundidades del océano donde no llega la luz solar.'
+)">Leer más</button>
+    <p class="extra">Este fenómeno ayuda a atraer presas o defenderse de depredadores.</p>
+  </article>
+
+  <article class="card">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen9.jpg" width="400" height="250" alt="contaminacion">
+    <h2>Contaminación en el océano</h2>
+    <p>El plástico afecta gravemente a la vida marina.</p>
+    <button onclick="abrirModal(
+'Contaminación en el océano',
+'La contaminación marina es uno de los problemas ambientales más graves. Cada año, millones de toneladas de plástico llegan al océano. Muchos animales confunden estos residuos con alimento, lo que puede provocar su muerte. Es fundamental reducir el uso de plásticos y promover el reciclaje para proteger la vida marina.'
+)">Leer más</button>
+    <p class="extra">Millones de animales mueren cada año por ingerir plástico.</p>
+  </article>
+
+</section>
+
+<script src="blog.js"></script>
+<!-- VENTANA MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <h2 id="modal-titulo"></h2>
+    <p id="modal-texto"></p>
+  </div>
+</div>
+
+    </body>
+
+<section class="carrusel">
+  <div class="slider">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen10.jpg" class="slide active">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen11.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen12.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen13.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen14.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen15.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen16.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen17.jpg" class="slide">
+    <img src="C:\Users\Adely\OneDrive\Escritorio\img\sitio web\img/imagen18.jpg" class="slide">
+  </div>
+
+  <button class="prev" onclick="cambiarSlide(-1)">❮</button>
+  <button class="next" onclick="cambiarSlide(1)">❯</button>
+</section>
+
+    <footer>
+        <p>"El océano es la sangre de nuestra tierra. Protegerlo es protegernos a nosotros mismos."</p>
+        <p>&copy; 2026 Océano Profundo - Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

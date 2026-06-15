@@ -1,0 +1,385 @@
+:root {
+    --deep-blue: #020d1f;
+    --navy: #0a192f;
+    --marine: #112240;
+    --turquoise: #64ffda;
+    --light-blue: #0077b6;
+    --white: #e6f1ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--deep-blue);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Encabezado */
+header {
+    height: 60vh;
+    background: linear-gradient(rgba(2, 13, 31, 0.7), rgba(2, 13, 31, 0.9)), url('https://images.unsplash.com/photo-1551244072-5d12893278ab?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--white);
+    opacity: 0.8;
+}
+
+/* Marquesina */
+.marquee-container {
+    background: var(--light-blue);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+}
+
+.marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 20s linear infinite;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+@keyframes marquee {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* Carrusel */
+.carousel-container {
+    position: relative;
+    max-width: 1000px;
+    height: 500px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.carousel-slide img.active {
+    opacity: 1;
+}
+
+/* CuadrÃ­culas (Grid) */
+.section { padding: 60px 20px; }
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: var(--turquoise);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--marine);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease, border 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border: 1px solid var(--turquoise);
+}
+
+.threat-card {
+    background: #1a1a1a;
+    border-left: 4px solid #ff4d4d;
+}
+
+/* FAQ AcordeÃ³n */
+.accordion { max-width: 800px; margin: 0 auto; }
+.accordion-item { margin-bottom: 10px; }
+.accordion-header {
+    width: 100%;
+    padding: 15px;
+    background: var(--marine);
+    color: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    background: #0d1e36;
+    transition: max-height 0.3s ease-out;
+}
+
+/* Footer & Redes */
+.social-links { text-align: center; }
+.social-icon {
+    color: var(--turquoise);
+    text-decoration: none;
+    margin: 0 20px;
+    font-size: 1.5rem;
+}
+
+/* IntegraciÃ³n de Contadores */
+.impact-section {
+    background: linear-gradient(180deg, var(--deep-blue) 0%, var(--navy) 100%);
+}
+
+.counter-card {
+    background: rgba(255, 255, 255, 0.03); /* MÃ¡s sutil para el fondo oscuro */
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(100, 255, 218, 0.1); /* Usa el turquesa con transparencia */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+.counter-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border-color: var(--turquoise);
+}
+
+.counter {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: var(--white);
+    display: block; /* Asegura que ocupe su propia lÃ­nea */
+}
+
+.counter-card p {
+    font-size: 1.1rem;
+    color: var(--turquoise);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer {
+    background: var(--navy);
+    text-align: center;
+    padding: 40px;
+    border-top: 2px solid var(--marine);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .carousel-container { height: 300px; }
+}
+  
+
+#map {
+    height: 500px; /* AquÃ­ controlas quÃ© tan alto se ve el mapa */
+    width: 100%;
+    border-radius: 15px;
+    border: 2px solid var(--marine);
+    z-index: 1; /* Esto evita que el mapa se encime sobre otros elementos */
+}
+
+/* Esto cambia el color de los globitos (popups) del mapa */
+.leaflet-popup-content-wrapper {
+    background: var(--deep-blue) !important;
+    color: var(--white) !important;
+    border: 1px solid var(--turquoise);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.cerrar {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-content {
+  background: #0a2a66; /* azul fuerte */
+  color: white; /* texto blanco */
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* BotÃ³n de cerrar */
+.cerrar {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+  color: white; /* blanco para que se vea */
+}
+
+/* Opcional: efecto al pasar el mouse */
+.cerrar:hover {
+  color: #ccc;
+}
+.modal-content {
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.cerrar {
+  float: right;
+  font-size: 28px;
+  cursor: pointer;
+}
+.modal-content {
+  background-color: #002f6c; /* azul fuerte */
+  color: white; /* 👈 ESTO CAMBIA TODAS LAS LETRAS */
+  margin: 10% auto;
+  padding: 20px;
+  width: 60%;
+  border-radius: 10px;
+}
+#modal-titulo {
+  color: white;
+}
+
+#modal-texto {
+  color: white;
+}
+.close {
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+.slide {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: none;
+  border-radius: 10px;
+}
+
+.slide {
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+.slide {
+  width: 100%;          /* ocupa todo el carrusel */
+  height: 300px;;        /* altura fija */
+  object-fit: cover;    /* recorta sin deformar */
+  display: none;
+  border-radius: 10px;
+}
+.slide {
+  width: 400px;
+  height: 250px;
+  object-fit: contain; /* 👈 IMPORTANTE */
+  display: none;
+}
+.slider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.carrusel {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.slide {
+  width: 100%;
+  height: 500px; /* 👈 EXACTO lo que pediste */
+  object-fit: cover;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
